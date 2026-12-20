@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Список дел</title>
+  <!-- Подключение jQuery через CDN (как в методичке) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <h1 id="mainTitle">Мой список дел</h1>
+
+  <ul id="todoList">
+    <li>Повторить HTML и CSS</li>
+    <li>Разобраться с Bootstrap</li>
+    <li>Почитать методичку</li>
+    <li>Выполнить задание</li>
+  </ul>
+
+  <button id="addBtn">Добавить «Изучить jQuery»</button>
+  <button id="colorBtn">Покрасить список</button>
+
+  <script>
+    $(document).ready(function() {
+      // Кнопка 1: добавить пункт в конец списка
+      $('#addBtn').click(function() {
+        var list = $('#todoList');
+        if (list.length === 0) {
+          console.log('Список не найден.');
+          return;
+        }
+        list.append('<li>Изучить jQuery</li>');
+      });
+
+      // Кнопка 2: покрасить чётные в серый, нечётные — в белый
+      $('#colorBtn').click(function() {
+        var items = $('#todoList li');
+        if (items.length === 0) {
+          console.log('Список дел пуст, красить нечего.');
+          return;
+        }
+
+        // Индексы в jQuery с 0: :even — 1-й, 3-й... (белый), :odd — 2-й, 4-й... (серый)
+        $('#todoList li:even').css('background-color', 'white');
+        $('#todoList li:odd').css('background-color', 'gray');
+      });
+    });
+  </script>
+
+</body>
+</html>

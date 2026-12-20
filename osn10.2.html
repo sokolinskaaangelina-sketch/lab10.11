@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Форма входа</title>
+  <!-- Подключение jQuery через CDN (как в методичке) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+
+    #loginForm div {
+      margin-bottom: 14px;
+    }
+
+    #loginForm label {
+      display: inline-block;
+      width: 75px;
+    }
+
+    #loginForm input {
+      padding: 6px 8px;
+    }
+
+    #loginForm button {
+      margin-top: 6px;
+      padding: 8px 16px;
+    }
+
+    #greeting {
+      margin-top: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="loginForm">
+    <div>
+      <label for="username">Имя:</label>
+      <input type="text" id="username" placeholder="Введите имя">
+    </div>
+
+    <div>
+      <label for="password">Пароль:</label>
+      <input type="password" id="password" placeholder="Введите пароль">
+    </div>
+
+    <button type="submit">Отправить</button>
+  </form>
+
+  <div id="greeting"></div>
+
+  <script>
+    $(document).ready(function() {
+      // Проверка при потере фокуса (blur)
+      $('#username').on('blur', function() {
+        var name = $(this).val().trim();
+
+        if (name === '') {
+          $(this).css('border', '2px solid red');
+        } else {
+          $(this).css('border', '');
+        }
+      });
+
+      // Отправка формы без перезагрузки страницы
+      $('#loginForm').submit(function(event) {
+        event.preventDefault();
+
+        var nameInput = $('#username');
+        var passwordInput = $('#password');
+        var greetingBox = $('#greeting');
+
+        if (nameInput.length === 0 || passwordInput.length === 0 || greetingBox.length === 0) {
+          console.log('Не найдены нужные элементы формы.');
+          return;
+        }
+
+        var name = nameInput.val().trim();
+        var password = passwordInput.val().trim();
+
+        if (name === '') {
+          nameInput.css('border', '2px solid red');
+          greetingBox.text('Пожалуйста, введите имя.');
+          return;
+        }
+
+        nameInput.css('border', '');
+
+        if (password === '') {
+          passwordInput.css('border', '2px solid red');
+          greetingBox.text('Пожалуйста, введите пароль.');
+          return;
+        }
+
+        passwordInput.css('border', '');
+        greetingBox.text('Привет, ' + name + '!');
+      });
+    });
+  </script>
+
+</body>
+</html>
